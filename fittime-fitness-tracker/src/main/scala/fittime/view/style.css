@@ -1,0 +1,114 @@
+/* =============================================================================
+   GLOBAL THEME VARIABLES
+   ============================================================================= */
+.root {
+    /* "Anytime Fitness" Deep Purple */
+    -fx-primary-color: #58167d;
+    -fx-primary-hover: #7b31a8;       /* Lighter purple for hover */
+    -fx-primary-dark:  #3a0e52;       /* Darker purple for click */
+
+    /* Backgrounds */
+    -fx-bg-color: #f4f4f4;            /* Light Grey Background */
+
+    /* Text */
+    -fx-text-color: #333333;          /* Dark Grey for normal text */
+    -fx-font-family: "System";
+}
+
+/* =============================================================================
+   BUTTON STYLES
+   ============================================================================= */
+/* The main purple button (Login, Create Account, etc.) */
+.button {
+    -fx-background-color: -fx-primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-padding: 8 15 8 15; /* Top Right Bottom Left */
+}
+
+.button:hover {
+    -fx-background-color: -fx-primary-hover;
+}
+
+.button:pressed {
+    -fx-background-color: -fx-primary-dark;
+}
+
+/* Secondary/Link Buttons (e.g., "Cancel", "Register Here") */
+.hyperlink-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-primary-color;
+    -fx-underline: true;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.hyperlink-button:hover {
+    -fx-text-fill: -fx-primary-hover;
+}
+
+/* =============================================================================
+   INPUT FIELDS (TextField, PasswordField, DatePicker)
+   ============================================================================= */
+.text-field, .password-field, .date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 4px;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1px;
+    -fx-font-size: 14px;
+    -fx-padding: 8;
+}
+
+/* When you click inside a box, it glows purple */
+.text-field:focused, .password-field:focused, .date-picker:focused {
+    -fx-border-color: -fx-primary-color;
+    -fx-border-width: 1.5px;
+}
+
+/* =============================================================================
+   //TEXT & HEADERS
+   ============================================================================= */
+.header-text {
+    -fx-fill: -fx-primary-color;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.sub-header {
+    -fx-fill: -fx-text-color;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.label {
+    -fx-text-fill: -fx-text-color;
+    -fx-font-size: 14px;
+}
+
+/* =============================================================================
+   EXTRAS (Checkbox, Icons, etc.)
+   ============================================================================= */
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 3px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -fx-primary-color;
+}
+
+.accent-background {
+    /* This creates a smooth fade from White (top-left) to Light Purple (bottom-right) */
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f3e5f5);
+}
+
+.bold-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #424242;
+}

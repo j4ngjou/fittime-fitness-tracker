@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" styleClass="accent-background" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fittime.view.WorkoutSessionController">
+    <children>
+        <GridPane prefHeight="600.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" maxWidth="20.0" minWidth="20.0" prefWidth="20.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" />
+                <ColumnConstraints hgrow="NEVER" maxWidth="20.0" minWidth="20.0" prefWidth="20.0" />
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints maxHeight="80.0" minHeight="10.0" prefHeight="60.0" vgrow="NEVER" />
+                <RowConstraints minHeight="10.0" prefHeight="400.0" vgrow="ALWAYS" />
+                <RowConstraints maxHeight="80.0" minHeight="10.0" prefHeight="60.0" vgrow="NEVER" />
+            </rowConstraints>
+
+            <children>
+
+                <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1">
+                    <children>
+                        <Label styleClass="bold-label" text="Active Session Tools">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <VBox alignment="CENTER" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+
+                        <VBox alignment="CENTER" spacing="15.0" style="-fx-border-color: #cccccc; -fx-border-width: 0 0 1 0; -fx-padding: 20;">
+                            <children>
+                                <Text fill="#333333" text="Set Tracker">
+                                    <font><Font name="System Bold" size="22.0" /></font>
+                                </Text>
+
+                                <HBox alignment="CENTER" spacing="15.0">
+                                    <VBox spacing="5.0">
+                                        <Label style="-fx-font-weight: bold;" text="Exercise Name *" />
+                                        <TextField fx:id="exerciseNameField" prefWidth="200.0" promptText="e.g. Bench Press" />
+                                    </VBox>
+                                    <VBox spacing="5.0">
+                                        <Label text="Weight (kg)" />
+                                        <TextField fx:id="weightField" prefWidth="80.0" promptText="0.0" />
+                                    </VBox>
+                                </HBox>
+
+                                <HBox alignment="CENTER" spacing="25.0">
+                                    <children>
+                                        <Button onAction="#handleDecreaseRep" style="-fx-font-size: 18; -fx-min-width: 50;" text="-" />
+                                        <VBox alignment="CENTER">
+                                            <Label fx:id="repLabel" style="-fx-font-size: 48; -fx-font-weight: bold;" text="0" />
+                                            <Label style="-fx-font-size: 10; -fx-text-fill: #888888;" text="REPS" />
+                                        </VBox>
+                                        <Button onAction="#handleIncreaseRep" style="-fx-font-size: 18; -fx-min-width: 50;" text="+" />
+                                    </children>
+                                </HBox>
+
+                                <Button onAction="#handleSaveSet" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14;" text="Save Set to History" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="15.0">
+                            <children>
+                                <Text fill="#333333" text="Rest Timer">
+                                    <font><Font name="System Bold" size="22.0" /></font>
+                                </Text>
+
+                                <Label fx:id="timerLabel" style="-fx-font-size: 80; -fx-text-fill: #58167d; -fx-font-family: 'Monospaced';" text="00:00" />
+
+                                <HBox alignment="CENTER" spacing="20.0">
+                                    <children>
+                                        <Button onAction="#handleTimerStart60" style="-fx-font-size: 14;" text="60s" />
+                                        <Button onAction="#handleTimerStart90" style="-fx-font-size: 14;" text="90s" />
+                                        <Button onAction="#handleTimerStart120" style="-fx-font-size: 14;" text="120s" />
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER" spacing="10.0">
+                                    <children>
+                                        <Label text="Custom:" />
+                                        <TextField fx:id="customTimeField" prefWidth="80.0" promptText="sec" />
+                                        <Button onAction="#handleCustomTimer" text="Start" />
+                                    </children>
+                                </HBox>
+
+                                <Button onAction="#handleTimerStop" style="-fx-text-fill: red; -fx-background-color: transparent; -fx-underline: true;" text="Stop / Reset" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+            </children>
+        </GridPane>
+    </children>
+</AnchorPane>
